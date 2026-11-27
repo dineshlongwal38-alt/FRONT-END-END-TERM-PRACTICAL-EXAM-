@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: start center;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .gallery-page {
+      width: 760px;
+      max-width: 90%;
+      text-align: center;
+      padding: 34px 0;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: 28px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tile,
+    .large-tile {
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+
+    .tile {
+      height: 150px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tile:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .large-tile {
+      width: 560px;
+      height: 260px;
+      max-width: 70vw;
+      max-height: 50vh;
+      font-size: 32px;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 24px;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery-page">
+    <h1>Travel Gallery</h1>
+
+    <section class="gallery" aria-label="Travel photo gallery">
+      <div class="tile" style="background: linear-gradient(135deg, #248aa8, #2f9bc1);" data-name="Mountain">Mountain</div>
+      <div class="tile" style="background: linear-gradient(135deg, #579ee7, #7db3ed);" data-name="Beach">Beach</div>
+      <div class="tile" style="background: linear-gradient(135deg, #55af33, #78d04c);" data-name="Forest">Forest</div>
+      <div class="tile" style="background: linear-gradient(135deg, #df8e17, #f3b729);" data-name="Desert">Desert</div>
+      <div class="tile" style="background: linear-gradient(135deg, #383089, #5d5599);" data-name="City">City</div>
+      <div class="tile" style="background: linear-gradient(135deg, #258ed7, #36a0e9);" data-name="Lake">Lake</div>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox">
+    <button class="close" id="closeButton" type="button" aria-label="Close">&times;</button>
+    <div class="large-tile" id="largeTile"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const largeTile = document.getElementById("largeTile");
+    const closeButton = document.getElementById("closeButton");
+    const tiles = document.querySelectorAll(".tile");
+
+    for (let i = 0; i < tiles.length; i++) {
+      tiles[i].addEventListener("click", function () {
+        largeTile.style.background = tiles[i].style.background;
+        largeTile.textContent = tiles[i].dataset.name;
+        lightbox.classList.remove("hidden");
+      });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
